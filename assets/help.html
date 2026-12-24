@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>LED Space Defense help</title>
+<style>
+:root { color-scheme: light dark; }
+body { max-width: 44rem; margin: 0 auto; padding: 1.5rem;
+       font: 1.125rem/1.6 Arial, Helvetica, sans-serif; }
+h1, h2, h3 { line-height: 1.2; }
+h2 { margin-top: 2.2rem; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid; padding: .45rem .7rem; text-align: left;
+         vertical-align: top; }
+li { margin: .4rem 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>LED Space Defense help</h1>
+<nav aria-labelledby="contents">
+<h2 id="contents">On this page</h2>
+<ul>
+<li><a href="#start">Start</a></li>
+<li><a href="#how-to-play">How to play</a></li>
+<li><a href="#keys">Keys</a></li>
+<li><a href="#what-comes">What comes</a></li>
+<li><a href="#rules">Rules</a></li>
+<li><a href="#kinds-of-games">Kinds of games</a></li>
+<li><a href="#settings">Settings</a></li>
+<li><a href="#menus">Menus</a></li>
+<li><a href="#by-ear">Playing LED Space Defense by ear</a></li>
+</ul>
+</nav>
+<p>Defend a rescue station in the style of the LED handhelds of the late 1970s. Meteors and drones come down on five sectors. Move your interceptor under them, stop them with short pulses, and let the rescue pods land.</p>
+<p>You can play it entirely by ear. Sighted players see the approach in lights. Both play the same game by the same rules. Between waves you can rest as long as you like.</p>
+<h2 id="start">Start</h2>
+<p>On Windows, download the installer from the <a href="https://github.com/krperry/led-space-defense/releases/latest">latest release</a> and run it. You do not need Python or an administrator password. The installer is not signed, so Windows may warn about it.</p>
+<p>To run from the source code instead, install <a href="https://docs.astral.sh/uv/">uv</a> and use:</p>
+<pre><code>uv run main.py</code></pre>
+<p>It speaks through JAWS, NVDA or another running screen reader, and uses Windows speech if there is none.</p>
+<p>New to the game? Open Practice, then Learn the sounds. <a href="#by-ear">ACCESSIBILITY.md</a> teaches the whole game by ear.</p>
+<h2 id="how-to-play">How to play</h2>
+<ol><li>Press Enter to start a wave. Things come down from far away and ping, each in the note of its sector: low on the left, high on the right.</li>
+<li>Move with Left and Right Arrow until you are in the sector of a meteor or a drone. The note of your interceptor is then the same as that of the ping.</li>
+<li>When the thing is near enough, you hear two quick high ticks. Press Space.</li>
+<li>Let rescue pods land. They ring two soft bells.</li></ol>
+<h2 id="keys">Keys</h2>
+<table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Left and Right Arrow</th><td>Move the interceptor by one sector</td></tr>
+<tr><th scope="row">Space bar</th><td>Send up a pulse</td></tr>
+<tr><th scope="row">Shift, or Up Arrow</th><td>Raise the shield</td></tr>
+<tr><th scope="row">Enter</th><td>Start a wave, and go on after a game</td></tr>
+<tr><th scope="row">S</th><td>Score, wave, how many are to come, and how many in a row</td></tr>
+<tr><th scope="row">E</th><td>Energy and shields</td></tr>
+<tr><th scope="row">H</th><td>Integrity of the station</td></tr>
+<tr><th scope="row">L</th><td>Everything that comes, its sector and band, and where you are</td></tr>
+<tr><th scope="row">Backspace</th><td>The last message again</td></tr>
+<tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr>
+<tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr></tbody></table>
+<p>The question keys change nothing, but the game goes on while you listen. To take your time, press Escape first.</p>
+<p>If you press Shift five times quickly, Windows may ask about Sticky Keys. Up Arrow does the same as Shift and avoids that.</p>
+<h2 id="what-comes">What comes</h2>
+<ul><li><strong>Meteors</strong> fall straight down. 10 points.</li>
+<li><strong>Drones</strong> are slower and may drift to the next sector while they are far away. Once they are near enough for a pulse they stay in their sector. 20 points.</li>
+<li><strong>Rescue pods</strong> want to land. A pod that gets home gives 30 points. If you hit one, you lose 30.</li></ul>
+<p>They pass ten bands, from 9 far away to 0 just above the station. No two have quite the same speed.</p>
+<h2 id="rules">Rules</h2>
+<ul><li><strong>The pulse</strong> gets four bands far, straight up from where you are. It lasts a quarter of a second and stops the first thing it meets, which is the lowest one. Even a pod! The next pulse is ready after half a second.</li>
+<li><strong>Energy:</strong> each pulse uses one, also when it hits nothing. It comes back slowly, and is full again after each wave.</li>
+<li><strong>The shield</strong> covers all five sectors for three seconds. It takes every hit and lets pods in, but gives no points for meteors and drones. After it goes off, the next one needs two seconds. You get one more after each wave, up to the number of the level.</li>
+<li><strong>Integrity:</strong> each hit takes one. At zero the station is lost. After each wave one hit is repaired.</li>
+<li><strong>In a row:</strong> every fifth hazard stopped in a row gives a bonus: 10, then 20, up to 50. A hit on the station, a hit pod, or a pulse into empty sky starts the row again.</li>
+<li><strong>The end of a wave</strong> gives 50 points. If you save the station, each integrity that is left gives 20 more.</li></ul>
+<h2 id="kinds-of-games">Kinds of games</h2>
+<ul><li><strong>Mission:</strong> eight waves. Each has more to stop and is faster.</li>
+<li><strong>Endless watch:</strong> waves go on until the station is lost.</li>
+<li><strong>Practice:</strong> one at a time, two at a time, pods and hazards, and saving energy. Nothing can harm the station there.</li></ul>
+<table><thead><tr><th scope="col">Level</th><th scope="col">Seconds for a band</th><th scope="col">At the same time</th><th scope="col">Integrity</th><th scope="col">Energy</th><th scope="col">Shields</th><th scope="col">Drones drift</th></tr></thead><tbody><tr><th scope="row">Easy</th><td>0.70</td><td>up to 2</td><td>8</td><td>10</td><td>3</td><td>seldom</td></tr>
+<tr><th scope="row">Standard</th><td>0.54</td><td>up to 3</td><td>6</td><td>8</td><td>2</td><td>sometimes</td></tr>
+<tr><th scope="row">Hard</th><td>0.42</td><td>up to 4</td><td>4</td><td>6</td><td>2</td><td>often</td></tr></tbody></table>
+<p>These are the times of a meteor in the first wave. The first waves have fewer things at the same time.</p>
+<h2 id="settings">Settings</h2>
+<p>The game remembers your choices and high scores in <code>%APPDATA%\LED Space Defense</code>.</p>
+<ul><li>Sounds for blind players: on or off. When off, a game has only the arcade sounds and no speech.</li>
+<li>Announcements: full, short or off</li>
+<li>Speakers: stereo or mono. Mono takes the pan away. The notes still tell the five sectors apart.</li>
+<li>Volumes: a master volume and one for each kind of sound. Each can be turned off.</li>
+<li>Display: brightness, high contrast, full screen. The window can be any size.</li>
+<li>Opening announcement: on, off, or play it now</li>
+<li>Try the sound device again: if it did not open at the start</li>
+<li>Restore the default settings: asks first</li></ul>
+<p>Settings change what you hear and see. They never make the game easier. Your screen reader sets the volume of the speech.</p>
+<h2 id="menus">Menus</h2>
+<p>Use Up and Down Arrow or Tab, then Enter or Right Arrow. Left Arrow or Escape goes back. The mouse also works, but is never needed. Leaving the window stops the game. When you go on, three ticks count you in.</p>
+<h2 id="by-ear">Playing LED Space Defense by ear</h2>
+<p>You need no sight, no stereo and no fast speech to play. The sounds and the picture show the same game at the same moment. Neither tells more than the other, and playing by ear is not an easier game.</p>
+<h3 id="the-first-ten-minutes">The first ten minutes</h3>
+<ol><li>In the main menu, open Practice, then Learn the sounds. Play the five sectors, then a meteor, a drone and a pod.</li>
+<li>Choose One at a time. Listen to the first ping. Is it lower or higher than your own note? Move until they are the same.</li>
+<li>Wait for the two high ticks, and press Space.</li>
+<li>Choose Pods and hazards. When you hear two soft bells, do nothing.</li>
+<li>Then choose the easy level in the main menu, and a mission.</li></ol>
+<h3 id="every-sound">Every sound</h3>
+<table><thead><tr><th scope="col">What it is</th><th scope="col">What you hear</th><th scope="col">Where</th></tr></thead><tbody><tr><th scope="row">A meteor</th><td>A rough knock</td><td>The note and side of its sector</td></tr>
+<tr><th scope="row">A drone</th><td>A quick trill</td><td>The note and side of its sector</td></tr>
+<tr><th scope="row">A rescue pod</th><td>Two soft bells</td><td>The note and side of its sector</td></tr>
+<tr><th scope="row">Far, in the middle, in reach</th><td>One, two or three pings in each band</td><td></td></tr>
+<tr><th scope="row">In reach of a pulse</th><td>The pings get a sharp edge</td><td></td></tr>
+<tr><th scope="row">A drone drifts</th><td>A slide from the old note to the new one</td><td></td></tr>
+<tr><th scope="row">Just above the station</th><td>A fast high double beep, not for pods</td><td>The note and side of its sector</td></tr>
+<tr><th scope="row">You move</th><td>A clean round tone</td><td>The note and side of your sector</td></tr>
+<tr><th scope="row">A hazard in reach is above you</th><td>Two quick high ticks</td><td></td></tr>
+<tr><th scope="row">Your pulse</th><td>A quick slide up</td><td>The note of your sector</td></tr>
+<tr><th scope="row">Nothing hit</th><td>A soft puff</td><td></td></tr>
+<tr><th scope="row">Pulse or shield not ready</th><td>Two low taps</td><td></td></tr>
+<tr><th scope="row">No energy or shield left</th><td>A slide down</td><td></td></tr>
+<tr><th scope="row">The first energy is back</th><td>A short slide up</td><td></td></tr>
+<tr><th scope="row">A meteor is stopped</th><td>A burst with a bell</td><td>The note of the sector</td></tr>
+<tr><th scope="row">A drone is stopped</th><td>A burst with a falling whistle</td><td>The note of the sector</td></tr>
+<tr><th scope="row">The shield goes up, and off</th><td>A slide up with a hum, and a slide down</td><td></td></tr>
+<tr><th scope="row">The shield takes a hit</th><td>A humming bell</td><td></td></tr>
+<tr><th scope="row">The station is hit</th><td>A deep rumble</td><td></td></tr>
+<tr><th scope="row">A pod is home</th><td>Three rising bells</td><td></td></tr>
+<tr><th scope="row">You hit a pod</th><td>Three falling buzzes</td><td></td></tr>
+<tr><th scope="row">Five, ten and more in a row</th><td>A run of bells, longer each time</td><td></td></tr>
+<tr><th scope="row">A wave starts, and is over</th><td>Two short notes and a long one; three rising notes</td><td></td></tr>
+<tr><th scope="row">The station is saved, or lost</th><td>A fanfare; a rumble and three falling notes</td><td></td></tr></tbody></table>
+<p>Each thing in the sky has its own sound channel, so none hides another. Up to four can come at once.</p>
+<p>If two high ticks do not come although your note is right, the thing is still too far away, or there is a pod below it.</p>
+<h3 id="what-speech-does">What speech does</h3>
+<p>While a wave is on, the game says nothing by itself. The words of the last event are on the screen, and Backspace reads them. S, E, H and L speak when you ask, and the other sounds are softer for that time. When a wave is over, you hear a summary.</p>
+<h3 id="exercises">Exercises</h3>
+<ol><li><strong>Name the sector.</strong> In One at a time, say far left, left, middle, right or far right at the first ping, and check with L.</li>
+<li><strong>Which is nearer?</strong> In Two at a time, take the one with the quicker pings first.</li>
+<li><strong>Follow the drone.</strong> When you hear a slide, move the same way.</li>
+<li><strong>Do not waste.</strong> In Save your energy, press Space only after the high ticks.</li>
+<li><strong>When to shield.</strong> Raise the shield when you hear the fast double beep and you are too far away.</li></ol>
+<h3 id="one-ear-or-one-speaker">One ear or one speaker</h3>
+<p>Choose mono under Speakers in Settings. There is nothing new to learn: every sector has its own note, low on the left and high on the right, and your interceptor has the same five notes. Mono only takes the pan away. There are no ticks to count, which would be too slow here.</p>
+<h3 id="speech">Speech</h3>
+<p>The game speaks through JAWS, NVDA or another running screen reader, or else Windows speech. Nothing you must react to is ever told by speech alone. When you ask a question during play, the game's sounds get softer for a moment so you can hear the answer.</p>
+<p>Settings, then Announcements, has three choices:</p>
+<ul><li><strong>Full:</strong> every result.</li>
+<li><strong>Short:</strong> fewer words.</li>
+<li><strong>Off:</strong> only what you must act on.</li></ul>
+<p>Backspace says the last message again.</p>
+<h3 id="if-something-is-wrong">If something is wrong</h3>
+<ul><li><strong>No sounds:</strong> open Settings and choose Try the sound device again. Then look at the master volume.</li>
+<li><strong>No speech:</strong> make sure your screen reader is running, and that Sounds for blind players is on.</li>
+<li><strong>One sound hides another:</strong> turn that kind of sound down under Settings, then Volumes.</li>
+<li><strong>Lost in a game:</strong> press Escape. Everything stops, and stays stopped until you go on.</li></ul>
+<h3 id="what-has-not-been-tested">What has not been tested</h3>
+<p>The automatic tests check that sounds match the game, and that a scripted player can play using only the sounds. When this was written, no blind person had tested version 1.0.0. Nor had it been tried with each screen reader, or by a person judging whether the sounds are pleasant and easy to tell apart. Please report what you find at <a href="https://github.com/krperry/led-space-defense/issues">the project's issues page</a>.</p>
+</main>
+</body>
+</html>
