@@ -165,9 +165,9 @@ quite the same speed.
 
 ## The extended games
 
-- **Mission:** eight waves. Each has more to stop and is faster.
+- **Mission, eight waves:** each has more to stop and is faster.
 - **Endless watch:** waves go on until the station is lost.
-- **Practice:** one at a time, two at a time, pods and hazards, and saving
+- **Practice:** one at a time, two together, pods and hazards, and saving
   energy. Nothing can harm the station there.
 
 | Level | Seconds for a band | At the same time | Integrity | Energy | Shields | Drones drift |
@@ -178,6 +178,14 @@ quite the same speed.
 
 These are the times of a meteor in the first wave. The first waves have fewer
 things at the same time.
+
+## Options of the extended games
+
+Both extended games use the level.
+
+- **Level:** easy; standard; hard. At first standard.
+- **Practice:** One at a time; Two together; Pods and hazards; Save your
+  energy; Practice guide.
 
 ## Settings
 
