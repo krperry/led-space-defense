@@ -24,29 +24,59 @@ li { margin: .4rem 0; }
 <ul>
 <li><a href="#start">Start</a></li>
 <li><a href="#how-to-play">How to play</a></li>
-<li><a href="#keys">Keys</a></li>
-<li><a href="#what-comes">What comes</a></li>
-<li><a href="#rules">Rules</a></li>
-<li><a href="#kinds-of-games">Kinds of games</a></li>
+<li><a href="#options">Options</a></li>
+<li><a href="#how-to-play-the-new-kinds">How to play the new kinds</a></li>
+<li><a href="#keys-of-the-new-kinds">Keys of the new kinds</a></li>
+<li><a href="#what-comes-of-the-new-kinds">What comes of the new kinds</a></li>
+<li><a href="#rules-of-the-new-kinds">Rules of the new kinds</a></li>
+<li><a href="#the-new-kinds-of-games">The new kinds of games</a></li>
 <li><a href="#settings">Settings</a></li>
 <li><a href="#menus">Menus</a></li>
 <li><a href="#by-ear">Playing LED Space Defense by ear</a></li>
 </ul>
 </nav>
-<p>Defend a rescue station in the style of the LED handhelds of the late 1970s. Meteors and drones come down on five sectors. Move your interceptor under them, stop them with short pulses, and let the rescue pods land.</p>
-<p>You can play it entirely by ear. Sighted players see the approach in lights. Both play the same game by the same rules. Between waves you can rest as long as you like.</p>
+<p>Mattel's Missile Attack of 1977, also sold as Space Alert, made again for blind and sighted players. You can play it entirely by ear. Sighted players get a field made of lights. Both play the same game by the same rules.</p>
+<p>Twenty attackers fly toward your ship. Guide your missile to each of them, as far away as you can.</p>
+<p>Play starts the original. Everything that is different from it is a choice in Options, such as newer kinds of game.</p>
 <h2 id="start">Start</h2>
 <p>On Windows, download the installer from the <a href="https://github.com/krperry/led-space-defense/releases/latest">latest release</a> and run it. You do not need Python or an administrator password. The installer is not signed, so Windows may warn about it.</p>
 <p>To run from the source code instead, install <a href="https://docs.astral.sh/uv/">uv</a> and use:</p>
 <pre><code>uv run main.py</code></pre>
 <p>It speaks through JAWS, NVDA or another running screen reader, and uses Windows speech if there is none.</p>
-<p>New to the game? Open Practice, then Learn the sounds. <a href="#by-ear">ACCESSIBILITY.md</a> teaches the whole game by ear.</p>
+<p>New to the game? Open Help, then Learn the sounds. <a href="#by-ear">ACCESSIBILITY.md</a> teaches the whole game by ear.</p>
 <h2 id="how-to-play">How to play</h2>
+<p>The field has 3 lanes and 7 rows. Your ship is at the bottom, in the middle lane. If one attacker reaches it there, the game is over. On the left and right they fly by.</p>
+<p>Press Space to start. Then Space fires a missile. Left and Right Arrow move the guidance control, and a missile that is flying follows it.</p>
+<p>Each attacker has the note of its lane: low on the left, high on the right. It sounds once for each row and gets louder as it comes near. When it is in the lane of your guidance control, it growls. Then fire!</p>
+<p>Many attackers change lanes on the way. They follow certain patterns, which you can learn. Sometimes two come close together.</p>
+<p>A hit in the farthest row is 6 points, and one less for each row nearer. After a hit you soon have a new missile. After a miss it takes longer. A click tells that the next one is ready.</p>
+<p>When all 20 have come, you hear the all clear. Under 25 points: return to Earth! With 75 or more you are a space commander, and more than 100 is possible.</p>
+<p>To ask: S for the score, L for the lane of your guidance control and your missile, D for the attackers, and G for everything.</p>
+<table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Space bar</th><td>Start. Then fire a missile.</td></tr>
+<tr><th scope="row">Left and Right Arrow</th><td>Move the guidance control, and a flying missile</td></tr>
+<tr><th scope="row">S</th><td>Score</td></tr>
+<tr><th scope="row">L</th><td>Your lane, and whether a missile is ready</td></tr>
+<tr><th scope="row">D</th><td>Where the attackers are</td></tr>
+<tr><th scope="row">G</th><td>Everything about the game</td></tr>
+<tr><th scope="row">Backspace</th><td>The last message again</td></tr>
+<tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr>
+<tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr></tbody></table>
+<h2 id="options">Options</h2>
+<ul><li><strong>Kind of game:</strong> the original, or one of the newer kinds below</li>
+<li><strong>Speed:</strong> regular, half speed, 50 percent faster or super fast</li>
+<li><strong>Attackers:</strong> 20, 10 or 40</li>
+<li><strong>Two at a time:</strong> on or off</li>
+<li><strong>Attackers change lanes:</strong> on or off</li></ul>
+<p>Only games with the original's own choices, which are named first, count for its high scores.</p>
+<p>The sounds and speech for blind players are on at first. Turn them off in Settings, under Sounds for blind players, and only the sounds of the handheld are left.</p>
+<p>RESEARCH.md says how the original was studied and what is not known.</p>
+<h2 id="how-to-play-the-new-kinds">How to play the new kinds</h2>
+<p>Choose one in Options, under Kind of game. Their practice is there too, under Practice for the new kinds of game.</p>
 <ol><li>Press Enter to start a wave. Things come down from far away and ping, each in the note of its sector: low on the left, high on the right.</li>
 <li>Move with Left and Right Arrow until you are in the sector of a meteor or a drone. The note of your interceptor is then the same as that of the ping.</li>
 <li>When the thing is near enough, you hear two quick high ticks. Press Space.</li>
 <li>Let rescue pods land. They ring two soft bells.</li></ol>
-<h2 id="keys">Keys</h2>
+<h2 id="keys-of-the-new-kinds">Keys of the new kinds</h2>
 <table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Left and Right Arrow</th><td>Move the interceptor by one sector</td></tr>
 <tr><th scope="row">Space bar</th><td>Send up a pulse</td></tr>
 <tr><th scope="row">Shift, or Up Arrow</th><td>Raise the shield</td></tr>
@@ -60,19 +90,19 @@ li { margin: .4rem 0; }
 <tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr></tbody></table>
 <p>The question keys change nothing, but the game goes on while you listen. To take your time, press Escape first.</p>
 <p>If you press Shift five times quickly, Windows may ask about Sticky Keys. Up Arrow does the same as Shift and avoids that.</p>
-<h2 id="what-comes">What comes</h2>
+<h2 id="what-comes-of-the-new-kinds">What comes of the new kinds</h2>
 <ul><li><strong>Meteors</strong> fall straight down. 10 points.</li>
 <li><strong>Drones</strong> are slower and may drift to the next sector while they are far away. Once they are near enough for a pulse they stay in their sector. 20 points.</li>
 <li><strong>Rescue pods</strong> want to land. A pod that gets home gives 30 points. If you hit one, you lose 30.</li></ul>
 <p>They pass ten bands, from 9 far away to 0 just above the station. No two have quite the same speed.</p>
-<h2 id="rules">Rules</h2>
+<h2 id="rules-of-the-new-kinds">Rules of the new kinds</h2>
 <ul><li><strong>The pulse</strong> gets four bands far, straight up from where you are. It lasts a quarter of a second and stops the first thing it meets, which is the lowest one. Even a pod! The next pulse is ready after half a second.</li>
 <li><strong>Energy:</strong> each pulse uses one, also when it hits nothing. It comes back slowly, and is full again after each wave.</li>
 <li><strong>The shield</strong> covers all five sectors for three seconds. It takes every hit and lets pods in, but gives no points for meteors and drones. After it goes off, the next one needs two seconds. You get one more after each wave, up to the number of the level.</li>
 <li><strong>Integrity:</strong> each hit takes one. At zero the station is lost. After each wave one hit is repaired.</li>
 <li><strong>In a row:</strong> every fifth hazard stopped in a row gives a bonus: 10, then 20, up to 50. A hit on the station, a hit pod, or a pulse into empty sky starts the row again.</li>
 <li><strong>The end of a wave</strong> gives 50 points. If you save the station, each integrity that is left gives 20 more.</li></ul>
-<h2 id="kinds-of-games">Kinds of games</h2>
+<h2 id="the-new-kinds-of-games">The new kinds of games</h2>
 <ul><li><strong>Mission:</strong> eight waves. Each has more to stop and is faster.</li>
 <li><strong>Endless watch:</strong> waves go on until the station is lost.</li>
 <li><strong>Practice:</strong> one at a time, two at a time, pods and hazards, and saving energy. Nothing can harm the station there.</li></ul>
@@ -95,12 +125,19 @@ li { margin: .4rem 0; }
 <p>Use Up and Down Arrow or Tab, then Enter or Right Arrow. Left Arrow or Escape goes back. The mouse also works, but is never needed. Leaving the window stops the game. When you go on, three ticks count you in.</p>
 <h2 id="by-ear">Playing LED Space Defense by ear</h2>
 <p>You need no sight, no stereo and no fast speech to play. The sounds and the picture show the same game at the same moment. Neither tells more than the other, and playing by ear is not an easier game.</p>
-<h3 id="the-first-ten-minutes">The first ten minutes</h3>
-<ol><li>In the main menu, open Practice, then Learn the sounds. Play the five sectors, then a meteor, a drone and a pod.</li>
+<h3 id="the-original-game-by-ear">The original game by ear</h3>
+<ol><li>In Options, set Speed to half speed, and turn off Attackers change lanes and Two at a time. Choose Play, and press the Space bar.</li>
+<li>An attacker has the note of its lane: low, middle or high. Move there with Left or Right Arrow.</li>
+<li>When it growls, your guidance control is in its lane. Press the Space bar.</li>
+<li>Wait for the click before you fire again.</li>
+<li>Turn the two options on again when this is easy. Then Left and Right Arrow also steer a missile that is flying.</li></ol>
+<p>F1 tells you what to do at any time. The rest of this page is about the new kinds of game. Their practice is in Options, under Practice for the new kinds of game.</p>
+<h3 id="the-first-ten-minutes-with-the-new-kinds">The first ten minutes with the new kinds</h3>
+<ol><li>In Options, choose a new kind of game. In Help, open Learn the sounds. Play the five sectors, then a meteor, a drone and a pod.</li>
 <li>Choose One at a time. Listen to the first ping. Is it lower or higher than your own note? Move until they are the same.</li>
 <li>Wait for the two high ticks, and press Space.</li>
 <li>Choose Pods and hazards. When you hear two soft bells, do nothing.</li>
-<li>Then choose the easy level in the main menu, and a mission.</li></ol>
+<li>Then choose the easy level in Options, and a mission.</li></ol>
 <h3 id="every-sound">Every sound</h3>
 <table><thead><tr><th scope="col">What it is</th><th scope="col">What you hear</th><th scope="col">Where</th></tr></thead><tbody><tr><th scope="row">A meteor</th><td>A rough knock</td><td>The note and side of its sector</td></tr>
 <tr><th scope="row">A drone</th><td>A quick trill</td><td>The note and side of its sector</td></tr>
@@ -151,7 +188,7 @@ li { margin: .4rem 0; }
 <li><strong>One sound hides another:</strong> turn that kind of sound down under Settings, then Volumes.</li>
 <li><strong>Lost in a game:</strong> press Escape. Everything stops, and stays stopped until you go on.</li></ul>
 <h3 id="what-has-not-been-tested">What has not been tested</h3>
-<p>The automatic tests check that sounds match the game, and that a scripted player can play using only the sounds. When this was written, no blind person had tested version 1.0.0. Nor had it been tried with each screen reader, or by a person judging whether the sounds are pleasant and easy to tell apart. Please report what you find at <a href="https://github.com/krperry/led-space-defense/issues">the project's issues page</a>.</p>
+<p>The automatic tests check that sounds match the game, and that a scripted player can play using only the sounds. When this was written, no blind person had tested version 1.1.0. Nor had it been tried with each screen reader, or by a person judging whether the sounds are pleasant and easy to tell apart. Please report what you find at <a href="https://github.com/krperry/led-space-defense/issues">the project's issues page</a>.</p>
 </main>
 </body>
 </html>

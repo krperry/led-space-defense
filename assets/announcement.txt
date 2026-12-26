@@ -1,5 +1,5 @@
-Welcome to LED Space Defense! Far out in the dark there is a rescue station,
-and it needs you. Meteors fall, drones drift, and lost pods are trying to get
-home. Hear the approach, line up your interceptor, and defend the station!
+Welcome to LED Space Defense! The missile game of nineteen seventy-seven is
+back, in little red lights. Twenty attackers are on their way to your ship.
+Hear the lane, guide your missile, and hit them far away.
 
-Something is coming. Are you ready?
+Something is coming. Fire!

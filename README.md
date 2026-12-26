@@ -1,12 +1,14 @@
 # LED Space Defense
 
-Defend a rescue station in the style of the LED handhelds of the late 1970s.
-Meteors and drones come down on five sectors. Move your interceptor under
-them, stop them with short pulses, and let the rescue pods land.
+Mattel's Missile Attack of 1977, also sold as Space Alert, made again for
+blind and sighted players. You can play it entirely by ear. Sighted players
+get a field made of lights. Both play the same game by the same rules.
 
-You can play it entirely by ear. Sighted players see the approach in lights.
-Both play the same game by the same rules. Between waves you can rest as long
-as you like.
+Twenty attackers fly toward your ship. Guide your missile to each of them, as
+far away as you can.
+
+Play starts the original. Everything that is different from it is a choice in
+Options, such as newer kinds of game.
 
 ## Start
 
@@ -23,10 +25,70 @@ and use:
 It speaks through JAWS, NVDA or another running screen reader, and uses
 Windows speech if there is none.
 
-New to the game? Open Practice, then Learn the sounds.
+New to the game? Open Help, then Learn the sounds.
 [ACCESSIBILITY.md](ACCESSIBILITY.md) teaches the whole game by ear.
 
 ## How to play
+
+The field has 3 lanes and 7 rows. Your ship is at the bottom, in the middle
+lane. If one attacker reaches it there, the game is over. On the left and
+right they fly by.
+
+Press Space to start. Then Space fires a missile. Left and Right Arrow move
+the guidance control, and a missile that is flying follows it.
+
+Each attacker has the note of its lane: low on the left, high on the right. It
+sounds once for each row and gets louder as it comes near. When it is in the
+lane of your guidance control, it growls. Then fire!
+
+Many attackers change lanes on the way. They follow certain patterns, which
+you can learn. Sometimes two come close together.
+
+A hit in the farthest row is 6 points, and one less for each row nearer. After
+a hit you soon have a new missile. After a miss it takes longer. A click tells
+that the next one is ready.
+
+When all 20 have come, you hear the all clear. Under 25 points: return to
+Earth! With 75 or more you are a space commander, and more than 100 is
+possible.
+
+To ask: S for the score, L for the lane of your guidance control and your
+missile, D for the attackers, and G for everything.
+
+| Key | What it does |
+|---|---|
+| Space bar | Start. Then fire a missile. |
+| Left and Right Arrow | Move the guidance control, and a flying missile |
+| S | Score |
+| L | Your lane, and whether a missile is ready |
+| D | Where the attackers are |
+| G | Everything about the game |
+| Backspace | The last message again |
+| F1 | What to do now. Press it again for the full help page. |
+| Escape | Stop the game and open the game menu |
+
+## Options
+
+- **Kind of game:** the original, or one of the newer kinds below
+- **Speed:** regular, half speed, 50 percent faster or super fast
+- **Attackers:** 20, 10 or 40
+- **Two at a time:** on or off
+- **Attackers change lanes:** on or off
+
+Only games with the original's own choices, which are named first, count for
+its high scores.
+
+The sounds and speech for blind players are on at first. Turn them off in
+Settings, under Sounds for blind players, and only the sounds of the handheld
+are left.
+
+[RESEARCH.md](RESEARCH.md) says how the original was studied and what is not
+known.
+
+## How to play the new kinds
+
+Choose one in Options, under Kind of game. Their practice is there too, under
+Practice for the new kinds of game.
 
 1. Press Enter to start a wave. Things come down from far away and ping, each
    in the note of its sector: low on the left, high on the right.
@@ -35,7 +97,7 @@ New to the game? Open Practice, then Learn the sounds.
 3. When the thing is near enough, you hear two quick high ticks. Press Space.
 4. Let rescue pods land. They ring two soft bells.
 
-## Keys
+## Keys of the new kinds
 
 | Key | What it does |
 |---|---|
@@ -57,7 +119,7 @@ take your time, press Escape first.
 If you press Shift five times quickly, Windows may ask about Sticky Keys. Up
 Arrow does the same as Shift and avoids that.
 
-## What comes
+## What comes of the new kinds
 
 - **Meteors** fall straight down. 10 points.
 - **Drones** are slower and may drift to the next sector while they are far
@@ -69,7 +131,7 @@ Arrow does the same as Shift and avoids that.
 They pass ten bands, from 9 far away to 0 just above the station. No two have
 quite the same speed.
 
-## Rules
+## Rules of the new kinds
 
 - **The pulse** gets four bands far, straight up from where you are. It lasts
   a quarter of a second and stops the first thing it meets, which is the
@@ -88,7 +150,7 @@ quite the same speed.
 - **The end of a wave** gives 50 points. If you save the station, each
   integrity that is left gives 20 more.
 
-## Kinds of games
+## The new kinds of games
 
 - **Mission:** eight waves. Each has more to stop and is faster.
 - **Endless watch:** waves go on until the station is lost.
@@ -171,7 +233,10 @@ line](https://cli.github.com/).
 
 ## Files
 
-- `game.py`: the rules, with no sound, picture or keys
+- `classic.py`: the rules of the original, with no sound, picture or keys
+- `handheld.py`: the keys, words and sounds of the original
+- `original.py`: starts the original or a newer kind of game
+- `game.py`: the rules of the new kinds of game
 - `LICENSE`: the MIT license
 - `engine.py`: the steady clock under the rules
 - `main.py`: this game's keys, words and use of sounds
@@ -197,6 +262,5 @@ The installer also contains Python, pygame-ce (LGPL), numpy,
 accessible_output2 and other libraries under their own licenses. Their texts
 are in the `licenses` folder where the game is installed.
 
-This is a new game in the style of the late 1970s. It is not connected with
-Mattel or any other maker, and contains no part of their programs, manuals or
-artwork.
+This is a fan-made game. It is not connected with Mattel, and contains no part
+of its programs, manuals, recordings or artwork.

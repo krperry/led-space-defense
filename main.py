@@ -1,9 +1,12 @@
 """LED Space Defense, for blind and sighted players. Run: uv run main.py"""
 import pygame
 
+import handheld
 import shell
 from game import (DRONE, LEVELS, METEOR, OVER, PLAY, POD, READY, REACH, Game,
                   Rules)
+from original import (DRILLS, KIND, MORE, ORIGINAL, SPEED_OPTION,
+                      OriginalFirst, lessons, newer, or_original)
 from picture import Field
 from shell import LEARN, QUIZ, VOLUMES, Shell, plural
 
@@ -49,18 +52,26 @@ GUIDE = [
 ]
 
 
-class App(Shell):
+class App(OriginalFirst, Shell):
     NAME = "LED Space Defense"
-    VERSION = "1.0.0"                    # keep the same as pyproject.toml
+    VERSION = "1.1.0"                    # keep the same as pyproject.toml
     CHANNELS = {
         "thing0": "Approach volume", "thing1": "Approach volume",
         "thing2": "Approach volume", "thing3": "Approach volume",
         "alarm": "Warning volume", "you": "Interceptor volume",
         "pulse": "Interceptor volume", "shield": "Interceptor volume",
         "arcade": "Result volume", "bonus": "Bonus volume"}
+    ALWAYS = ("arcade",)       # what the original sounds like
     VOLUME_LINES = ("Approach volume", "Warning volume",
                     "Interceptor volume", "Result volume", "Bonus volume")
+    HANDHELD = handheld.Handheld
+    KINDS = {ORIGINAL: "",
+             "new, mission of eight waves": "Mission, eight waves",
+             "new, endless watch": "Endless watch"}
+    AGAIN = ("Start again",)
     OPTIONS = {
+        KIND: (tuple(KINDS), ORIGINAL), **SPEED_OPTION,
+        **handheld.OPTIONS,
         "Level": (tuple(LEVELS), "standard"),
         "Approach volume": (VOLUMES, "80"),
         "Warning volume": (VOLUMES, "60"),
@@ -68,25 +79,33 @@ class App(Shell):
         "Result volume": (VOLUMES, "80"),
         "Bonus volume": (VOLUMES, "40")}
     PAGES = {
-        "Main menu": ["Mission, eight waves", "Endless watch", "Level",
-                      "Practice", "High scores", "Settings", "Help"],
-        "Practice": ["One at a time", "Two at a time", "Pods and hazards",
-                     "Save your energy", LEARN, QUIZ, "Practice guide"],
+        "Main menu": ["Play", "Options", "High scores", "Settings", "Help"],
+        "Options": [KIND, *SPEED_OPTION, *handheld.OPTIONS, MORE, DRILLS],
+        MORE: [
+            "Level"],
+        DRILLS: [
+            "One at a time", "Two at a time", "Pods and hazards",
+            "Save your energy", "Practice guide"],
         "Settings": [],
-        "Help": [LEARN, "How to play", "Full help page", "About"],
+        "Help": [
+            LEARN, QUIZ, "How to play", "How to play the new kinds",
+            "Full help page", "About"],
         "Game menu": ["Go on with the game", "Start again", "Settings",
                       "Help", "Leave the game"]}
     TEXTS = {
-        "How to play": HELP, "Practice guide": GUIDE,
-        "About": [f"{NAME}, version {VERSION}. A new game of defending a "
-                  "rescue station, in the style of the LED handhelds of the "
-                  "late 1970s. It is not a copy of any of them, and is not "
-                  "connected with their makers. The source code is at "
+        "How to play": handheld.HELP, "How to play the new kinds": HELP,
+        "Practice guide": GUIDE,
+        "About": [f"{NAME}, version {VERSION}. It plays like the Mattel "
+                  "Electronics game Missile Attack of 1977, also sold as "
+                  "Space Alert, made again from its manual and a video, "
+                  "and has newer missions too. It is fan-made and is not "
+                  "connected with its makers. The source code is at "
                   "github.com/krperry/led-space-defense."]}
-    RECORDS = {f"{mode} {level}": f"{words}, {level}: {{}} points"
+    RECORDS = {**handheld.RECORDS, **{
+               f"{mode} {level}": f"{words}, {level}: {{}} points"
                for mode, words in (("mission", "Mission"),
                                    ("endless", "Endless watch"))
-               for level in LEVELS}
+               for level in LEVELS}}
     HINT = ("Arrows: move   Space: pulse   Shift: shield   S: score   "
             "E: energy   H: integrity   L: scan   F1: help")
     game: Game | None
@@ -97,7 +116,7 @@ class App(Shell):
         super().__init__(panel=Field, **more)
 
     # ---- starting --------------------------------------------------------
-    def actions(self):
+    def newer_actions(self):
         level = self.chosen["Level"]
 
         def drill(words, things, live, energy=0):
@@ -122,6 +141,7 @@ class App(Shell):
                 (METEOR, DRONE, METEOR) * 4, 2, 3),
             "Start again": lambda: self.start(*self.restart)}
 
+    @newer
     def start(self, rules, words="", record="", seed=None):
         self.restart = (rules, words, record)
         self.record = record
@@ -129,7 +149,7 @@ class App(Shell):
                          if seed is None else seed)
         self.begin(f"{words}{self.ready_text()}")
 
-    def try_out(self):
+    def try_newer(self):
         self.start(Rules(), seed=1)
         self.game.go_on()
         self.game.take_events()
@@ -144,6 +164,7 @@ class App(Shell):
             return
         super().key(key)
 
+    @or_original
     def game_key(self, key):
         g = self.game
         if key in (pygame.K_LEFT, pygame.K_RIGHT):
@@ -166,14 +187,17 @@ class App(Shell):
         self.show_events()
 
     # ---- time ------------------------------------------------------------
+    @or_original
     def busy(self):
         return self.game is not None and self.game.state == PLAY
 
+    @or_original
     def advance(self, seconds):
         self.game.update(seconds)
         self.show_events()
 
     # ---- what happened ---------------------------------------------------
+    @or_original
     def show_events(self):
         for kind, *details in self.game.take_events() if self.game else ():
             getattr(self, "on_" + kind.replace(" ", "_"))(*details)
@@ -328,9 +352,11 @@ class App(Shell):
         return ". ".join([*(words or ["Nothing in sight"]),
                           f"You are {SECTOR_NAMES[g.sector]}"]) + "."
 
+    @or_original
     def go_on_text(self):
         return self.what_to_do()
 
+    @or_original
     def score_line(self):
         g = self.game
         if g.rules.practice:
@@ -338,11 +364,13 @@ class App(Shell):
         of = f" of {g.rules.waves}" if g.rules.waves else ""
         return f"Wave {g.wave}{of}, {g.rules.level}"
 
+    @or_original
     def prompt(self):
         return {READY: "Enter: start", OVER: "Enter: menu",
                 PLAY: "Arrows: move   Space: pulse   Shift: shield"
                 }[self.game.state]
 
+    @or_original
     def what_to_do(self):
         g = self.game
         if g.state == READY:
@@ -355,6 +383,7 @@ class App(Shell):
                 "pods land. Shift raises the shield.")
 
     # ---- the sound lessons -----------------------------------------------
+    @lessons
     def learn_items(self):
         """Every sound: its name, channel, maker, details and side."""
         def at(sector):
@@ -399,6 +428,7 @@ class App(Shell):
             ("The station is lost", "bonus", "lost", (), 0)]
 
     # ---- picture ---------------------------------------------------------
+    @or_original
     def board_view(self):
         g = self.game
         return (g.state, g.wave, g.score, g.sector, g.integrity, g.energy,
@@ -407,6 +437,7 @@ class App(Shell):
                     (t.kind, t.sector, round(t.height * 8), t.near)
                     for t in g.things))
 
+    @or_original
     def draw_board(self, surface):
         self.panel.draw(surface, self.game)
 

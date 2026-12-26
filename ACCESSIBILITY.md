@@ -4,15 +4,30 @@ You need no sight, no stereo and no fast speech to play. The sounds and the
 picture show the same game at the same moment. Neither tells more than the
 other, and playing by ear is not an easier game.
 
-## The first ten minutes
+## The original game by ear
 
-1. In the main menu, open Practice, then Learn the sounds. Play the five
-   sectors, then a meteor, a drone and a pod.
+1. In Options, set Speed to half speed, and turn off Attackers change lanes
+   and Two at a time. Choose Play, and press the Space bar.
+2. An attacker has the note of its lane: low, middle or high. Move there with
+   Left or Right Arrow.
+3. When it growls, your guidance control is in its lane. Press the Space bar.
+4. Wait for the click before you fire again.
+5. Turn the two options on again when this is easy. Then Left and Right Arrow
+   also steer a missile that is flying.
+
+F1 tells you what to do at any time. The rest of this page is about the new
+kinds of game. Their practice is in Options, under Practice for the new kinds
+of game.
+
+## The first ten minutes with the new kinds
+
+1. In Options, choose a new kind of game. In Help, open Learn the sounds. Play
+   the five sectors, then a meteor, a drone and a pod.
 2. Choose One at a time. Listen to the first ping. Is it lower or higher than
    your own note? Move until they are the same.
 3. Wait for the two high ticks, and press Space.
 4. Choose Pods and hazards. When you hear two soft bells, do nothing.
-5. Then choose the easy level in the main menu, and a mission.
+5. Then choose the easy level in Options, and a mission.
 
 ## Every sound
 
@@ -105,7 +120,7 @@ Backspace says the last message again.
 
 The automatic tests check that sounds match the game, and that a scripted
 player can play using only the sounds. When this was written, no blind person
-had tested version 1.0.0. Nor had it been tried with each screen reader, or by
+had tested version 1.1.0. Nor had it been tried with each screen reader, or by
 a person judging whether the sounds are pleasant and easy to tell apart.
 Please report what you find at [the project's issues
 page](https://github.com/krperry/led-space-defense/issues).

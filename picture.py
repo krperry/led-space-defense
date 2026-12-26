@@ -1,6 +1,7 @@
 """Draws the approach field, the station and the interceptor."""
 import pygame
 
+import classic
 from game import (BANDS, DRONE, METEOR, OVER, POD, REACH, READY,
                   SECTORS, Game)
 from panel import BLACK, RED, WHITE, YELLOW, Panel
@@ -75,6 +76,42 @@ class Field(Panel):
                 pygame.draw.rect(surface, self.lit(color) if i < now
                                  else BLACK, box)
                 pygame.draw.rect(surface, self.TRIM, box, 1)
+
+    # ---- the original game -----------------------------------------------
+    def original(self, surface, game) -> None:
+        """Three lanes of seven lights, your ship, and two digits."""
+        def spot(lane, row):
+            return 600 + (lane - 1) * 110, 186 + row * 62
+
+        # 100 and more were strange signs on the handheld. Here they are not.
+        self.window(surface, (600, 24), "SCORE", f"{game.score:3d}", 28)
+        for row in range(classic.ROWS):
+            y = spot(0, row)[1]
+            pygame.draw.arc(surface, (120, 120, 120), (410, y + 12, 380, 70),
+                            0.35, 2.8, 2)
+            for x in (415, 785):
+                self.text(surface, str(classic.ROWS - 1 - row), (x, y + 20),
+                          20)
+            for lane in range(classic.LANES):
+                self.light(surface, spot(lane, row), "off")
+        for one in game.others:
+            self.light(surface, spot(one["way"][one["row"]], one["row"]),
+                       "diamond", AMBER, 20)
+        for _, lane, row in game.bursts:
+            self.light(surface, spot(lane, row), "cross", YELLOW, 24)
+        if game.missile:
+            self.light(surface, spot(*game.missile), "up", RED, 18)
+        elif game.armed and game.state != classic.OVER:
+            self.light(surface, spot(game.lane, classic.ROWS - 1), "up", RED,
+                       18)
+        pygame.draw.polygon(surface, WHITE, (
+            (600, 604), (620, 650), (580, 650)), 3)
+        self.light(surface, (spot(game.lane, 0)[0], 662), "bars", CYAN, 10)
+        for y, name, value in (
+                (300, "STOPPED", game.stopped),
+                (420, "TO COME", game.rules.attackers - game.sent)):
+            self.text(surface, name, (980, y), 20)
+            self.text(surface, str(value), (980, y + 36), 34)
 
 
 def draw_icon(big: pygame.Surface) -> None:
