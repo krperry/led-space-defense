@@ -35,7 +35,7 @@ HELP = [
     "is possible.",
     "To ask: S for the score, L for the lane of your guidance control and "
     "your missile, D for the attackers, and G for everything.",
-    "Options changes the speed and the attackers. Kind of game has the newer "
+    "Options changes the speed and the attackers. Game type has the newer "
     f"missions. {INDICATORS}, in Settings, turns the added sounds and speech "
     "off.",
 ]

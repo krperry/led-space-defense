@@ -7,8 +7,8 @@ get a field made of lights. Both play the same game by the same rules.
 Twenty attackers fly toward your ship. Guide your missile to each of them, as
 far away as you can.
 
-Play starts the original. Everything that is different from it is a choice in
-Options, such as newer kinds of game.
+Play starts the original. To play the newer games, set Game type in the main
+menu to extended.
 
 ## Start
 
@@ -67,9 +67,22 @@ missile, D for the attackers, and G for everything.
 | F1 | What to do now. Press it again for the full help page. |
 | Escape | Stop the game and open the game menu |
 
-## Options
+## Choose a game
 
-- **Kind of game:** the original, or one of the newer kinds below
+The main menu has these lines, in this order:
+
+1. **Play** starts the chosen game at once.
+2. **Game type** is original or extended. Original is the game of the
+   handheld. Extended has the newer games.
+3. **Extended game** chooses one of the newer games. This line is there only
+   when Game type is extended.
+4. **Options** has the options of that type.
+5. **High scores**, **Settings** and **Help** come last.
+
+The game remembers what you chose, also the next time you start it.
+
+## Options of the original
+
 - **Speed:** regular, half speed, 50 percent faster or super fast
 - **Attackers:** 20, 10 or 40
 - **Two at a time:** on or off
@@ -85,10 +98,10 @@ are left.
 [RESEARCH.md](RESEARCH.md) says how the original was studied and what is not
 known.
 
-## How to play the new kinds
+## How to play the extended games
 
-Choose one in Options, under Kind of game. Their practice is there too, under
-Practice for the new kinds of game.
+Set Game type to extended, and choose one under Extended game. Their practice
+is in Options, under Practice.
 
 1. Press Enter to start a wave. Things come down from far away and ping, each
    in the note of its sector: low on the left, high on the right.
@@ -97,7 +110,7 @@ Practice for the new kinds of game.
 3. When the thing is near enough, you hear two quick high ticks. Press Space.
 4. Let rescue pods land. They ring two soft bells.
 
-## Keys of the new kinds
+## Keys of the extended games
 
 | Key | What it does |
 |---|---|
@@ -119,7 +132,7 @@ take your time, press Escape first.
 If you press Shift five times quickly, Windows may ask about Sticky Keys. Up
 Arrow does the same as Shift and avoids that.
 
-## What comes of the new kinds
+## What comes of the extended games
 
 - **Meteors** fall straight down. 10 points.
 - **Drones** are slower and may drift to the next sector while they are far
@@ -131,7 +144,7 @@ Arrow does the same as Shift and avoids that.
 They pass ten bands, from 9 far away to 0 just above the station. No two have
 quite the same speed.
 
-## Rules of the new kinds
+## Rules of the extended games
 
 - **The pulse** gets four bands far, straight up from where you are. It lasts
   a quarter of a second and stops the first thing it meets, which is the
@@ -150,7 +163,7 @@ quite the same speed.
 - **The end of a wave** gives 50 points. If you save the station, each
   integrity that is left gives 20 more.
 
-## The new kinds of games
+## The extended games
 
 - **Mission:** eight waves. Each has more to stop and is faster.
 - **Endless watch:** waves go on until the station is lost.
@@ -235,10 +248,11 @@ line](https://cli.github.com/).
 
 - `classic.py`: the rules of the original, with no sound, picture or keys
 - `handheld.py`: the keys, words and sounds of the original
-- `original.py`: starts the original or a newer kind of game
-- `game.py`: the rules of the new kinds of game
+- `original.py`: starts the original or an extended game
+- `game.py`: the rules of the extended games
 - `LICENSE`: the MIT license
 - `engine.py`: the steady clock under the rules
+- `gamemenu.py`: the main menu, with the games and their options
 - `main.py`: this game's keys, words and use of sounds
 - `shell.py`: menus, speech, settings and the window
 - `sounds.py` and `waves.py`: every sound, made from arithmetic

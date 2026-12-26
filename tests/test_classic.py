@@ -10,7 +10,8 @@ import main
 import shell
 from classic import (LANES, LATE, LIVE, MIDDLE, OVER, READY, REARM, ROWS,
                      STAND, THEY, WAYS, YOU, Original, Rules)
-from original import KIND, SPEED
+from gamemenu import TYPE
+from original import SPEED
 
 
 def alone(way=WAYS[1], seed=1):
@@ -133,13 +134,13 @@ def app(tmp_path):
     return app
 
 
-def test_play_starts_the_original_unless_another_kind_is_chosen(tmp_path):
+def test_play_starts_the_original_unless_extended_is_chosen(tmp_path):
     app = make_app(tmp_path)
     app.welcoming = False
     app.key(pygame.K_RETURN)
     assert app.original and app.game.rules == Rules()
     app.leave_game()
-    app.chosen[KIND] = list(main.App.KINDS)[1]
+    app.chosen[TYPE] = main.EXTENDED
     app.actions()["Play"]()
     assert app.original is None and app.HINT == main.App.HINT
 

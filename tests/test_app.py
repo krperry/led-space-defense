@@ -140,7 +140,7 @@ def test_winning(app):
 def test_every_game_and_practice_starts(app):
     surface = pygame.Surface((1200, 900))
     for name in ("Mission, eight waves", "Endless watch", "One at a time",
-                 "Two at a time", "Pods and hazards", "Save your energy"):
+                 "Two together", "Pods and hazards", "Save your energy"):
         app.actions()[name]()
         app.draw_board(surface)
         press(app, pygame.K_RETURN)

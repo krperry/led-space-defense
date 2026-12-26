@@ -5,8 +5,10 @@ import handheld
 import shell
 from game import (DRONE, LEVELS, METEOR, OVER, PLAY, POD, READY, REACH, Game,
                   Rules)
-from original import (DRILLS, KIND, MORE, ORIGINAL, SPEED_OPTION,
-                      OriginalFirst, lessons, newer, or_original)
+from gamemenu import (DRILLS, EXTENDED, HOW_EXTENDED, ORIGINAL,
+                      THE_ORIGINAL, choices)
+from original import (SPEED_OPTION, OriginalFirst, lessons, newer,
+                      or_original)
 from picture import Field
 from shell import LEARN, QUIZ, VOLUMES, Shell, plural
 
@@ -54,7 +56,7 @@ GUIDE = [
 
 class App(OriginalFirst, Shell):
     NAME = "LED Space Defense"
-    VERSION = "1.1.0"                    # keep the same as pyproject.toml
+    VERSION = "1.2.0"                    # keep the same as pyproject.toml
     CHANNELS = {
         "thing0": "Approach volume", "thing1": "Approach volume",
         "thing2": "Approach volume", "thing3": "Approach volume",
@@ -65,12 +67,15 @@ class App(OriginalFirst, Shell):
     VOLUME_LINES = ("Approach volume", "Warning volume",
                     "Interceptor volume", "Result volume", "Bonus volume")
     HANDHELD = handheld.Handheld
-    KINDS = {ORIGINAL: "",
-             "new, mission of eight waves": "Mission, eight waves",
-             "new, endless watch": "Endless watch"}
+    GAMES = {
+        ORIGINAL: (THE_ORIGINAL,),
+        EXTENDED: ("Mission, eight waves", "Endless watch")}
+    GAME_OPTIONS = {
+        ORIGINAL: [*SPEED_OPTION, *handheld.OPTIONS],
+        EXTENDED: ["Level", DRILLS]}
     AGAIN = ("Start again",)
     OPTIONS = {
-        KIND: (tuple(KINDS), ORIGINAL), **SPEED_OPTION,
+        **choices(GAMES), **SPEED_OPTION,
         **handheld.OPTIONS,
         "Level": (tuple(LEVELS), "standard"),
         "Approach volume": (VOLUMES, "80"),
@@ -79,21 +84,17 @@ class App(OriginalFirst, Shell):
         "Result volume": (VOLUMES, "80"),
         "Bonus volume": (VOLUMES, "40")}
     PAGES = {
-        "Main menu": ["Play", "Options", "High scores", "Settings", "Help"],
-        "Options": [KIND, *SPEED_OPTION, *handheld.OPTIONS, MORE, DRILLS],
-        MORE: [
-            "Level"],
         DRILLS: [
-            "One at a time", "Two at a time", "Pods and hazards",
+            "One at a time", "Two together", "Pods and hazards",
             "Save your energy", "Practice guide"],
         "Settings": [],
         "Help": [
-            LEARN, QUIZ, "How to play", "How to play the new kinds",
+            LEARN, QUIZ, "How to play", HOW_EXTENDED,
             "Full help page", "About"],
         "Game menu": ["Go on with the game", "Start again", "Settings",
                       "Help", "Leave the game"]}
     TEXTS = {
-        "How to play": handheld.HELP, "How to play the new kinds": HELP,
+        "How to play": handheld.HELP, HOW_EXTENDED: HELP,
         "Practice guide": GUIDE,
         "About": [f"{NAME}, version {VERSION}. It plays like the Mattel "
                   "Electronics game Missile Attack of 1977, also sold as "
@@ -130,7 +131,7 @@ class App(OriginalFirst, Shell):
                 f"endless {level}"),
             "One at a time": drill("Ten meteors, one at a time.",
                                    (METEOR,) * 10, 1),
-            "Two at a time": drill("Meteors and drones, two at a time.",
+            "Two together": drill("Meteors and drones, two at a time.",
                                    (METEOR, DRONE) * 6, 2),
             "Pods and hazards": drill(
                 "Stop the meteors and drones. Let the pods land.",

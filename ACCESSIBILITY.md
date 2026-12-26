@@ -15,14 +15,14 @@ other, and playing by ear is not an easier game.
 5. Turn the two options on again when this is easy. Then Left and Right Arrow
    also steer a missile that is flying.
 
-F1 tells you what to do at any time. The rest of this page is about the new
-kinds of game. Their practice is in Options, under Practice for the new kinds
-of game.
+F1 tells you what to do at any time. The rest of this page is about the
+extended games. Their practice is in Options, under Practice, when Game type
+is extended.
 
-## The first ten minutes with the new kinds
+## The first ten minutes with the extended games
 
-1. In Options, choose a new kind of game. In Help, open Learn the sounds. Play
-   the five sectors, then a meteor, a drone and a pod.
+1. In the main menu, set Game type to extended. In Help, open Learn the
+   sounds. Play the five sectors, then a meteor, a drone and a pod.
 2. Choose One at a time. Listen to the first ping. Is it lower or higher than
    your own note? Move until they are the same.
 3. Wait for the two high ticks, and press Space.

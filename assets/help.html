@@ -24,12 +24,13 @@ li { margin: .4rem 0; }
 <ul>
 <li><a href="#start">Start</a></li>
 <li><a href="#how-to-play">How to play</a></li>
-<li><a href="#options">Options</a></li>
-<li><a href="#how-to-play-the-new-kinds">How to play the new kinds</a></li>
-<li><a href="#keys-of-the-new-kinds">Keys of the new kinds</a></li>
-<li><a href="#what-comes-of-the-new-kinds">What comes of the new kinds</a></li>
-<li><a href="#rules-of-the-new-kinds">Rules of the new kinds</a></li>
-<li><a href="#the-new-kinds-of-games">The new kinds of games</a></li>
+<li><a href="#choose-a-game">Choose a game</a></li>
+<li><a href="#options-of-the-original">Options of the original</a></li>
+<li><a href="#how-to-play-the-extended-games">How to play the extended games</a></li>
+<li><a href="#keys-of-the-extended-games">Keys of the extended games</a></li>
+<li><a href="#what-comes-of-the-extended-games">What comes of the extended games</a></li>
+<li><a href="#rules-of-the-extended-games">Rules of the extended games</a></li>
+<li><a href="#the-extended-games">The extended games</a></li>
 <li><a href="#settings">Settings</a></li>
 <li><a href="#menus">Menus</a></li>
 <li><a href="#by-ear">Playing LED Space Defense by ear</a></li>
@@ -37,7 +38,7 @@ li { margin: .4rem 0; }
 </nav>
 <p>Mattel's Missile Attack of 1977, also sold as Space Alert, made again for blind and sighted players. You can play it entirely by ear. Sighted players get a field made of lights. Both play the same game by the same rules.</p>
 <p>Twenty attackers fly toward your ship. Guide your missile to each of them, as far away as you can.</p>
-<p>Play starts the original. Everything that is different from it is a choice in Options, such as newer kinds of game.</p>
+<p>Play starts the original. To play the newer games, set Game type in the main menu to extended.</p>
 <h2 id="start">Start</h2>
 <p>On Windows, download the installer from the <a href="https://github.com/krperry/led-space-defense/releases/latest">latest release</a> and run it. You do not need Python or an administrator password. The installer is not signed, so Windows may warn about it.</p>
 <p>To run from the source code instead, install <a href="https://docs.astral.sh/uv/">uv</a> and use:</p>
@@ -61,22 +62,29 @@ li { margin: .4rem 0; }
 <tr><th scope="row">Backspace</th><td>The last message again</td></tr>
 <tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr>
 <tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr></tbody></table>
-<h2 id="options">Options</h2>
-<ul><li><strong>Kind of game:</strong> the original, or one of the newer kinds below</li>
-<li><strong>Speed:</strong> regular, half speed, 50 percent faster or super fast</li>
+<h2 id="choose-a-game">Choose a game</h2>
+<p>The main menu has these lines, in this order:</p>
+<ol><li><strong>Play</strong> starts the chosen game at once.</li>
+<li><strong>Game type</strong> is original or extended. Original is the game of the handheld. Extended has the newer games.</li>
+<li><strong>Extended game</strong> chooses one of the newer games. This line is there only when Game type is extended.</li>
+<li><strong>Options</strong> has the options of that type.</li>
+<li><strong>High scores</strong>, <strong>Settings</strong> and <strong>Help</strong> come last.</li></ol>
+<p>The game remembers what you chose, also the next time you start it.</p>
+<h2 id="options-of-the-original">Options of the original</h2>
+<ul><li><strong>Speed:</strong> regular, half speed, 50 percent faster or super fast</li>
 <li><strong>Attackers:</strong> 20, 10 or 40</li>
 <li><strong>Two at a time:</strong> on or off</li>
 <li><strong>Attackers change lanes:</strong> on or off</li></ul>
 <p>Only games with the original's own choices, which are named first, count for its high scores.</p>
 <p>The sounds and speech for blind players are on at first. Turn them off in Settings, under Sounds for blind players, and only the sounds of the handheld are left.</p>
 <p>RESEARCH.md says how the original was studied and what is not known.</p>
-<h2 id="how-to-play-the-new-kinds">How to play the new kinds</h2>
-<p>Choose one in Options, under Kind of game. Their practice is there too, under Practice for the new kinds of game.</p>
+<h2 id="how-to-play-the-extended-games">How to play the extended games</h2>
+<p>Set Game type to extended, and choose one under Extended game. Their practice is in Options, under Practice.</p>
 <ol><li>Press Enter to start a wave. Things come down from far away and ping, each in the note of its sector: low on the left, high on the right.</li>
 <li>Move with Left and Right Arrow until you are in the sector of a meteor or a drone. The note of your interceptor is then the same as that of the ping.</li>
 <li>When the thing is near enough, you hear two quick high ticks. Press Space.</li>
 <li>Let rescue pods land. They ring two soft bells.</li></ol>
-<h2 id="keys-of-the-new-kinds">Keys of the new kinds</h2>
+<h2 id="keys-of-the-extended-games">Keys of the extended games</h2>
 <table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Left and Right Arrow</th><td>Move the interceptor by one sector</td></tr>
 <tr><th scope="row">Space bar</th><td>Send up a pulse</td></tr>
 <tr><th scope="row">Shift, or Up Arrow</th><td>Raise the shield</td></tr>
@@ -90,19 +98,19 @@ li { margin: .4rem 0; }
 <tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr></tbody></table>
 <p>The question keys change nothing, but the game goes on while you listen. To take your time, press Escape first.</p>
 <p>If you press Shift five times quickly, Windows may ask about Sticky Keys. Up Arrow does the same as Shift and avoids that.</p>
-<h2 id="what-comes-of-the-new-kinds">What comes of the new kinds</h2>
+<h2 id="what-comes-of-the-extended-games">What comes of the extended games</h2>
 <ul><li><strong>Meteors</strong> fall straight down. 10 points.</li>
 <li><strong>Drones</strong> are slower and may drift to the next sector while they are far away. Once they are near enough for a pulse they stay in their sector. 20 points.</li>
 <li><strong>Rescue pods</strong> want to land. A pod that gets home gives 30 points. If you hit one, you lose 30.</li></ul>
 <p>They pass ten bands, from 9 far away to 0 just above the station. No two have quite the same speed.</p>
-<h2 id="rules-of-the-new-kinds">Rules of the new kinds</h2>
+<h2 id="rules-of-the-extended-games">Rules of the extended games</h2>
 <ul><li><strong>The pulse</strong> gets four bands far, straight up from where you are. It lasts a quarter of a second and stops the first thing it meets, which is the lowest one. Even a pod! The next pulse is ready after half a second.</li>
 <li><strong>Energy:</strong> each pulse uses one, also when it hits nothing. It comes back slowly, and is full again after each wave.</li>
 <li><strong>The shield</strong> covers all five sectors for three seconds. It takes every hit and lets pods in, but gives no points for meteors and drones. After it goes off, the next one needs two seconds. You get one more after each wave, up to the number of the level.</li>
 <li><strong>Integrity:</strong> each hit takes one. At zero the station is lost. After each wave one hit is repaired.</li>
 <li><strong>In a row:</strong> every fifth hazard stopped in a row gives a bonus: 10, then 20, up to 50. A hit on the station, a hit pod, or a pulse into empty sky starts the row again.</li>
 <li><strong>The end of a wave</strong> gives 50 points. If you save the station, each integrity that is left gives 20 more.</li></ul>
-<h2 id="the-new-kinds-of-games">The new kinds of games</h2>
+<h2 id="the-extended-games">The extended games</h2>
 <ul><li><strong>Mission:</strong> eight waves. Each has more to stop and is faster.</li>
 <li><strong>Endless watch:</strong> waves go on until the station is lost.</li>
 <li><strong>Practice:</strong> one at a time, two at a time, pods and hazards, and saving energy. Nothing can harm the station there.</li></ul>
@@ -131,9 +139,9 @@ li { margin: .4rem 0; }
 <li>When it growls, your guidance control is in its lane. Press the Space bar.</li>
 <li>Wait for the click before you fire again.</li>
 <li>Turn the two options on again when this is easy. Then Left and Right Arrow also steer a missile that is flying.</li></ol>
-<p>F1 tells you what to do at any time. The rest of this page is about the new kinds of game. Their practice is in Options, under Practice for the new kinds of game.</p>
-<h3 id="the-first-ten-minutes-with-the-new-kinds">The first ten minutes with the new kinds</h3>
-<ol><li>In Options, choose a new kind of game. In Help, open Learn the sounds. Play the five sectors, then a meteor, a drone and a pod.</li>
+<p>F1 tells you what to do at any time. The rest of this page is about the extended games. Their practice is in Options, under Practice, when Game type is extended.</p>
+<h3 id="the-first-ten-minutes-with-the-extended-games">The first ten minutes with the extended games</h3>
+<ol><li>In the main menu, set Game type to extended. In Help, open Learn the sounds. Play the five sectors, then a meteor, a drone and a pod.</li>
 <li>Choose One at a time. Listen to the first ping. Is it lower or higher than your own note? Move until they are the same.</li>
 <li>Wait for the two high ticks, and press Space.</li>
 <li>Choose Pods and hazards. When you hear two soft bells, do nothing.</li>
