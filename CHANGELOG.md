@@ -10,6 +10,7 @@ match.
   game sounds. Turning one off never changes the other two.
 - The sounds for ten in a row, the end of a wave and the end of a mission are
   game sounds now, so you hear them without the sounds for blind players.
+- The opening announcement fits everybody. It no longer talks about listening.
 
 ## 1.2.0, 25 December 2026
 

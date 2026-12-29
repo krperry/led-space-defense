@@ -1,5 +1,5 @@
 Welcome to LED Space Defense! The missile game of nineteen seventy-seven is
 back, in little red lights. Twenty attackers are on their way to your ship.
-Hear the lane, guide your missile, and hit them far away.
+Pick the lane, guide your missile, and hit them far away.
 
 Something is coming. Fire!
