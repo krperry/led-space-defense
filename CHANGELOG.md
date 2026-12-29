@@ -3,6 +3,14 @@
 The version is in `main.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.3.0, 29 December 2026
+
+- Settings has a new line, Game sounds. Three kinds of sound can now each be
+  on or off: the opening announcement, the sounds for blind players, and the
+  game sounds. Turning one off never changes the other two.
+- The sounds for ten in a row, the end of a wave and the end of a mission are
+  game sounds now, so you hear them without the sounds for blind players.
+
 ## 1.2.0, 25 December 2026
 
 - The main menu now has Game type, which is original or extended. Play
