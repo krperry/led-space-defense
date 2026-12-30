@@ -56,7 +56,7 @@ GUIDE = [
 
 class App(OriginalFirst, Shell):
     NAME = "LED Space Defense"
-    VERSION = "1.3.0"                    # keep the same as pyproject.toml
+    VERSION = "1.4.0"                    # keep the same as pyproject.toml
     CHANNELS = {
         "thing0": "Approach volume", "thing1": "Approach volume",
         "thing2": "Approach volume", "thing3": "Approach volume",
