@@ -67,14 +67,14 @@ too far away, or there is a pod below it.
 ## What speech does
 
 While a wave is on, the game says nothing by itself. The words of the last
-event are on the screen, and Backspace reads them. S, E, H and L speak when
-you ask, and the other sounds are softer for that time. When a wave is over,
-you hear a summary.
+event are on the screen, and Backspace or Grave, the key above Tab, reads
+them. S, E and D speak when you ask, and the other sounds are softer for that
+time. When a wave is over, you hear a summary.
 
 ## Exercises
 
 1. **Name the sector.** In One at a time, say far left, left, middle, right or
-   far right at the first ping, and check with L.
+   far right at the first ping, and check with D.
 2. **Which is nearer?** In Two at a time, take the one with the quicker pings
    first.
 3. **Follow the drone.** When you hear a slide, move the same way.
@@ -103,7 +103,7 @@ Settings, then Announcements, has three choices:
 - **Short:** fewer words.
 - **Off:** only what you must act on.
 
-Backspace says the last message again.
+Backspace or Grave, the key above Tab, says the last message again.
 
 ## If something is wrong
 

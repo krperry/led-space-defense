@@ -52,7 +52,7 @@ When all 20 have come, you hear the all clear. Under 25 points: return to
 Earth! With 75 or more you are a space commander, and more than 100 is
 possible.
 
-To ask: S for the score, L for the lane of your guidance control and your
+To ask: S for the score, W for the lane of your guidance control and your
 missile, D for the attackers, and G for everything.
 
 | Key | What it does |
@@ -60,10 +60,10 @@ missile, D for the attackers, and G for everything.
 | Space bar | Start. Then fire a missile. |
 | Left and Right Arrow | Move the guidance control, and a flying missile |
 | S | Score |
-| L | Your lane, and whether a missile is ready |
+| W | Your lane, and whether a missile is ready |
 | D | Where the attackers are |
 | G | Everything about the game |
-| Backspace | The last message again |
+| Backspace, or Grave (`) | The last message again |
 | F1 | What to do now. Press it again for the full help page. |
 | Escape | Stop the game and open the game menu |
 
@@ -119,10 +119,9 @@ is in Options, under Practice.
 | Shift, or Up Arrow | Raise the shield |
 | Enter | Start a wave, and go on after a game |
 | S | Score, wave, how many are to come, and how many in a row |
-| E | Energy and shields |
-| H | Integrity of the station |
-| L | Everything that comes, its sector and band, and where you are |
-| Backspace | The last message again |
+| E | Energy, shields, and the integrity of the station |
+| D | Everything that comes, its sector and band, and where you are |
+| Backspace, or Grave (`) | The last message again |
 | Escape | Stop the game and open the game menu |
 | F1 | What to do now. Press it again for the full help page. |
 
@@ -214,8 +213,7 @@ Circle, X is Square and Y is Triangle.
 | A | Start a wave, send up a pulse, and go on after a game. |
 | B | Raise the shield. |
 | X | Everything that comes, its sector and band, and where you are. |
-| Y | Energy and shields. |
-| Left bumper | Integrity of the station. |
+| Y or Left bumper | Energy, shields, and the integrity of the station. |
 | Right bumper | Score, wave, how many are to come, and how many in a row. |
 
 ### In every game

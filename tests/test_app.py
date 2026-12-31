@@ -96,8 +96,10 @@ def test_questions(app):
     before = app.board_view()
     for key, text in (
             (pygame.K_s, "0 points. Wave 1 of 8. 8 to come. 0 in a row."),
-            (pygame.K_e, "Energy 8 of 8. 2 shields."),
+            (pygame.K_e, "Energy 8 of 8. 2 shields. Integrity 6 of 6."),
             (pygame.K_h, "Integrity 6 of 6."),
+            (pygame.K_d, "Pod right, band 2. Meteor far left, band 7. You "
+                         "are middle."),
             (pygame.K_l, "Pod right, band 2. Meteor far left, band 7. You "
                          "are middle.")):
         press(app, key)

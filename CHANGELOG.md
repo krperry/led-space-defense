@@ -3,6 +3,17 @@
 The version is in `main.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.6.0, 31 December 2026
+
+- Grave, the key above Tab, says the last message again. Backspace still does
+  it too.
+- Some keys moved, so that your left hand reaches them while your right hand
+  is on the arrow keys.
+- In the original game, W tells your lane, in place of L.
+- In the newer games, D tells what is coming, in place of L. E tells the
+  integrity too, so you need no H.
+- The old keys still work.
+
 ## 1.5.0, 31 December 2026
 
 - **Game controllers are now off until you turn them on.** If you play with a
